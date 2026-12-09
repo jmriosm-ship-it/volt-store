@@ -63,6 +63,7 @@ const ANN = [
 function Nav({ page, count, onBag, onSearch, q, setQ, onPickCat }) {
   const [open, setOpen] = useState(false)
   const [mega, setMega] = useState(false)
+  const [sub, setSub] = useState(false) // categorías desplegadas en el menú del celular
   useEffect(() => {
     if (!mega) return
     const k = (e) => e.key === 'Escape' && setMega(false)
@@ -71,7 +72,7 @@ function Nav({ page, count, onBag, onSearch, q, setQ, onPickCat }) {
     window.addEventListener('mousedown', c)
     return () => { window.removeEventListener('keydown', k); window.removeEventListener('mousedown', c) }
   }, [mega])
-  const pick = (code) => { setMega(false); setOpen(false); onPickCat(code) }
+  const pick = (code) => { setMega(false); setSub(false); setOpen(false); onPickCat(code) }
   const [sOpen, setSOpen] = useState(false)
   const [bump, setBump] = useState(false)
   const sRef = useRef(null)
@@ -126,10 +127,24 @@ function Nav({ page, count, onBag, onSearch, q, setQ, onPickCat }) {
             return (
               <li key={l.href} onMouseEnter={() => setMega(isCat && window.innerWidth > 1024)}>
                 <a href={l.href} className={`${active === l.href ? 'on' : ''} ${isCat && mega ? 'hot' : ''}`}
-                  aria-haspopup={isCat ? 'true' : undefined} aria-expanded={isCat ? mega : undefined}
-                  onClick={isCat ? (e) => { if (window.innerWidth > 1024) { e.preventDefault(); setMega(!mega) } } : undefined}>
+                  aria-haspopup={isCat ? 'true' : undefined} aria-expanded={isCat ? (open ? sub : mega) : undefined}
+                  onClick={isCat ? (e) => {
+                    e.preventDefault()
+                    if (window.innerWidth > 1024) setMega(!mega)
+                    else { e.stopPropagation(); setSub(!sub) }
+                  } : undefined}>
                   {l.label}{isCat && <span className="caret" aria-hidden="true" />}
                 </a>
+                {isCat && (
+                  <div className={`m-sub ${sub ? 'open' : ''}`} inert={!sub}>
+                    <div>
+                      <button onClick={() => pick('all')}>Ver todo el catálogo</button>
+                      {CATS.map((c) => (
+                        <button key={c.code} onClick={() => pick(c.code)}>{c.name}<small>{COUNTS[c.code] || 0}</small></button>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </li>
             )
           })}

@@ -708,3 +708,19 @@ img.ph-dev{aspect-ratio:auto;max-width:80%}
 @media (max-width:760px){.pol{padding-top:120px}.pol-grid{grid-template-columns:1fr}.pol-doc{padding:26px 20px}.pol-card{padding:26px 22px 20px}}
 @media (prefers-reduced-motion:reduce){.pol-card{transition:none}}
 @media (min-width:1000px){.loc-bar{gap:16px;padding-inline:30px}.loc-bar p span{max-width:210px}}
+
+/* Menú del celular: Catálogo se despliega con las categorías */
+.m-sub{display:none}
+@media (max-width:1024px){
+  .nav ul .caret{display:inline-block;margin-left:10px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+  .nav ul a[aria-expanded="true"] .caret{transform:translateY(1px) rotate(225deg)}
+  .m-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.2,.8,.2,1)}
+  .m-sub.open{grid-template-rows:1fr}
+  .m-sub>div{overflow:hidden;min-height:0;display:grid;gap:8px;grid-template-columns:1fr 1fr}
+  .m-sub.open>div{padding:2px 0 12px}
+  .m-sub button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:0 16px;border-radius:14px;background:var(--card);color:var(--ink);font:600 15px var(--head);text-align:left}
+  .m-sub button:first-child{grid-column:1/-1;background:var(--volt);color:var(--volt-ink)}
+  .m-sub button small{color:var(--muted);font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.m-sub,.nav ul .caret{transition:none}}
+
