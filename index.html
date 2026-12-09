@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/img/logo-volt-96.png" />
+    <link rel="apple-touch-icon" href="/img/logo-volt-192.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#16161b" />
+    <title>VOLT STORE CO | Tecnología y servicio técnico en Convención</title>
+    <meta name="description" content="Celulares, iPhone, accesorios, portátiles, televisores y servicio técnico en Convención, Norte de Santander. iPhone a crédito o de contado." />
+    <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      /* Pantalla de carga: va aquí para que salga antes de que cargue React */
+      .loader{position:fixed;inset:0;z-index:9999;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 42%,#171823 0%,#0a0a10 72%);transition:opacity .45s,visibility .45s;animation:ld-auto .4s 5s forwards;font-family:Sora,system-ui,sans-serif}
+      .loader.is-hidden{opacity:0;visibility:hidden}
+      .loader i{font-style:normal}
+      .ld-grid{position:absolute;inset:-40%;background-image:linear-gradient(rgba(255,212,0,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,212,0,.07) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle at 50% 45%,#000,transparent 60%);mask-image:radial-gradient(circle at 50% 45%,#000,transparent 60%);animation:ld-grid 6s linear infinite}
+      .ld-scan{position:absolute;left:-10%;right:-10%;height:190px;background:linear-gradient(transparent,rgba(255,212,0,.14),transparent);filter:blur(7px);animation:ld-scan 2.6s ease-in-out infinite}
+      .ld-spark{position:absolute;bottom:34%;width:3px;height:3px;border-radius:50%;background:#ffd400;box-shadow:0 0 10px 1px #ffd400;opacity:0;animation:ld-spark 2.6s ease-in infinite}
+      .ld-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:28px;padding:0 20px}
+      .ld-core{position:relative;display:grid;place-items:center;padding:26px 40px}
+      .ld-core::before{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,196,0,.5),transparent 62%);filter:blur(14px);animation:ld-pulse 1.5s ease-in-out infinite}
+      .ld-core img{position:relative;height:80px;width:auto;filter:drop-shadow(0 0 16px rgba(255,212,0,.45));animation:ld-logo .8s both}
+      .ld-core span{position:absolute;width:18px;height:18px;border:0 solid rgba(255,212,0,.55);animation:ld-hud 1.8s ease-in-out infinite}
+      .ld-core span:nth-of-type(1){top:0;left:0;border-width:2px 0 0 2px}
+      .ld-core span:nth-of-type(2){top:0;right:0;border-width:2px 2px 0 0;animation-delay:.2s}
+      .ld-core span:nth-of-type(3){bottom:0;left:0;border-width:0 0 2px 2px;animation-delay:.4s}
+      .ld-core span:nth-of-type(4){bottom:0;right:0;border-width:0 2px 2px 0;animation-delay:.6s}
+      .ld-bar{width:260px;max-width:66vw;height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+      .ld-bar b{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffc400,#fff3c2,#ffd400);background-size:200% 100%;box-shadow:0 0 16px #ffd400;animation:ld-shine .9s linear infinite}
+      .ld-meta{display:flex;align-items:center;gap:14px;font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#9799a6;white-space:nowrap}
+      .ld-meta i{width:7px;height:7px;border-radius:50%;background:#ffd400;box-shadow:0 0 8px #ffd400;animation:ld-blink 1s steps(2) infinite}
+      .ld-meta strong{min-width:44px;text-align:right;color:#ffd400;font-size:13.5px;letter-spacing:0;font-variant-numeric:tabular-nums}
+      html.loading .hero *{animation-play-state:paused!important}
+      @keyframes ld-auto{to{opacity:0;visibility:hidden}}
+      @keyframes ld-grid{to{transform:translateY(44px)}}
+      @keyframes ld-scan{from{top:-30%}to{top:120%}}
+      @keyframes ld-spark{0%{opacity:0}12%{opacity:1}100%{opacity:0;transform:translateY(-180px) scale(.3)}}
+      @keyframes ld-pulse{0%,100%{opacity:.35;transform:scale(.82)}50%{opacity:.95;transform:scale(1.14)}}
+      @keyframes ld-logo{from{opacity:0;transform:translateY(10px) scale(.95)}}
+      @keyframes ld-hud{0%,100%{opacity:.4}50%{opacity:1}}
+      @keyframes ld-shine{to{background-position:-200% 0}}
+      @keyframes ld-blink{50%{opacity:.2}}
+      @media (prefers-reduced-motion:reduce){.loader *,.loader ::before{animation:none!important}}
+    </style>
+  </head>
+  <body>
+    <div class="loader" id="loader" aria-hidden="true">
+      <span class="ld-grid"></span><span class="ld-scan"></span>
+      <i class="ld-spark" style="left:38%"></i><i class="ld-spark" style="left:47%;animation-delay:.9s"></i><i class="ld-spark" style="left:55%;animation-delay:.5s"></i><i class="ld-spark" style="left:61%;animation-delay:1.4s"></i>
+      <div class="ld-in">
+        <div class="ld-core"><span></span><span></span><span></span><span></span><img src="/img/logo-white.webp" alt="" width="230" height="150" /></div>
+        <div class="ld-bar"><b id="ld-fill"></b></div>
+        <div class="ld-meta"><i></i>Cargando experiencia VOLT<strong id="ld-pct">0%</strong></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var box = document.getElementById('loader'), fill = document.getElementById('ld-fill'), pct = document.getElementById('ld-pct')
+        var t0 = performance.now(), done = false
+        document.documentElement.classList.add('loading')
+        function hide() {
+          if (done) return
+          done = true
+          box.classList.add('is-hidden')
+          document.documentElement.classList.remove('loading')
+        }
+        function tick(t) {
+          var p = Math.min((t - t0) / 1700, 1), n = Math.round((1 - Math.pow(1 - p, 2)) * 100)
+          fill.style.width = n + '%'
+          pct.textContent = n + '%'
+          if (p < 1) requestAnimationFrame(tick)
+          else setTimeout(hide, 200)
+        }
+        requestAnimationFrame(tick)
+        setTimeout(hide, 3000)
+      })()
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
