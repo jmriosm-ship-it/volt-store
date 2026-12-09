@@ -299,7 +299,7 @@ function Featured({ onAdd, onAll, onForros }) {
           </div>
         </article>
         <article className="pan p3">
-          <Photo src="/img/local.jpg" w="2000" h="1500" box="1270 700 420 800" label="Vitrina de relojes y celulares" />
+          <Photo src="/img/local.webp" w="2000" h="1500" box="1270 700 420 800" label="Vitrina de relojes y celulares" />
           <div className="tx">
             <h3>Smartwatch</h3>
             <p>{WATCH ? `${WATCH.name} · ${money(WATCH.price)}` : 'Modelos disponibles'}</p>
@@ -376,11 +376,11 @@ const photosOf = (p) => {
 
 // [foto, ancho, alto, recorte]
 const BANNER = {
-  all: ['/img/local.jpg', 2000, 1500, '0 480 2000 800'],
+  all: ['/img/local.webp', 2000, 1500, '0 480 2000 800'],
   cel: ['/img/products.webp', 542, 712, '0 250 542 380'],
-  car: ['/img/local.jpg', 2000, 1500, '200 920 1000 420'],
-  aud: ['/img/local.jpg', 2000, 1500, '700 900 1000 420'],
-  sw: ['/img/local.jpg', 2000, 1500, '1150 850 750 420'],
+  car: ['/img/local.webp', 2000, 1500, '200 920 1000 420'],
+  aud: ['/img/local.webp', 2000, 1500, '700 900 1000 420'],
+  sw: ['/img/local.webp', 2000, 1500, '1150 850 750 420'],
   vid: ['/img/store.webp', 512, 727, '0 200 512 300'],
   for: ['/img/cases.webp', 900, 1151, '0 380 900 520'],
   acc: ['/img/store.webp', 512, 727, '40 230 440 260'],
@@ -432,14 +432,14 @@ function Front({ p, className = 'ph-dev ph-alt' }) {
 }
 
 // Fotos de EJEMPLO (Pexels) para el efecto del mouse. La foto 2 propia de cada equipo las reemplaza.
-const EXAMPLES = Array.from({ length: 8 }, (_, i) => `/img/ejemplos/${i + 1}.jpg`)
+const EXAMPLES = Array.from({ length: 8 }, (_, i) => `/img/ejemplos/${i + 1}.webp`)
 const PHONE_IDS = catalog.products.filter((p) => p.category === 'cel').map((p) => p.id)
 
 // Al pasar el mouse en los demás productos: fotos reales de la tienda
 const IN_STORE = {
-  car: ['/img/local.jpg', 2000, 1500, '350 860 520 614'],
-  aud: ['/img/local.jpg', 2000, 1500, '880 860 520 614'],
-  sw: ['/img/local.jpg', 2000, 1500, '1220 860 520 614'],
+  car: ['/img/local.webp', 2000, 1500, '350 860 520 614'],
+  aud: ['/img/local.webp', 2000, 1500, '880 860 520 614'],
+  sw: ['/img/local.webp', 2000, 1500, '1220 860 520 614'],
   vid: ['/img/store.webp', 512, 727, '40 150 440 520'],
   for: ['/img/cases.webp', 900, 1151, '150 200 600 710'],
   acc: ['/img/store.webp', 512, 727, '60 180 400 470'],
@@ -761,7 +761,7 @@ function IPhone() {
       <h2 className="ip-word">iPhone</h2>
       <Reveal className="ip-stage">
         {PHONES.map(([pos, file, alt]) => (
-          <img key={file} className={`ph ph-${pos}`} src={`/img/${file}.png`} width="500" height="1030" alt={alt} loading="lazy" />
+          <img key={file} className={`ph ph-${pos}`} src={`/img/${file}.webp`} width="500" height="1030" alt={alt} loading="lazy" />
         ))}
       </Reveal>
       <p className="ip-claim">Estrena <b>hoy mismo.</b></p>
@@ -863,7 +863,7 @@ function Location() {
         <p className="kicker">Ubicación</p>
         <h2>Estamos en <b>Convención</b></h2>
         <Reveal className="loc-stage">
-          <img src="/img/local.jpg" width="2000" height="1500" alt="El local de VOLT STORE CO" loading="lazy" />
+          <img src="/img/local.webp" width="2000" height="1500" alt="El local de VOLT STORE CO" loading="lazy" />
           <iframe title="Mapa de Convención, Norte de Santander" src={MAP_EMBED} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
           <svg viewBox="0 0 24 24" preserveAspectRatio="none" aria-hidden="true"><path d="M15 0 3 14h7l-2 10L21 9h-8l2-9Z" /></svg>
         </Reveal>

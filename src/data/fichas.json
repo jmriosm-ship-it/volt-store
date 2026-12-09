@@ -1,6 +1,6 @@
 {
   "iphone-17": {
-    "images": ["/img/iphone-lila.png"],
+    "images": ["/img/iphone-lila.webp"],
     "credit": true,
     "colors": [["Lavanda", "#c9b8e8"], ["Azul niebla", "#a9bcd0"], ["Salvia", "#b7c4ab"], ["Blanco", "#f1f1f1"], ["Negro", "#2b2b2f"]],
     "storage": ["256 GB", "512 GB"],

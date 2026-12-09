@@ -8,6 +8,7 @@
     <meta name="theme-color" content="#16161b" />
     <title>VOLT STORE CO | Tecnología y servicio técnico en Convención</title>
     <meta name="description" content="Celulares, iPhone, accesorios, portátiles, televisores y servicio técnico en Convención, Norte de Santander. iPhone a crédito o de contado." />
+    <link rel="preload" href="/img/local.webp" as="image" type="image/webp" fetchpriority="high" />
     <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <style>
@@ -67,11 +68,12 @@
           document.documentElement.classList.remove('loading')
         }
         function tick(t) {
-          var p = Math.min((t - t0) / 1700, 1), n = Math.round((1 - Math.pow(1 - p, 2)) * 100)
+          var p = Math.min((t - t0) / 850, 1), n = Math.round((1 - Math.pow(1 - p, 2)) * 100)
           fill.style.width = n + '%'
           pct.textContent = n + '%'
           if (p < 1) requestAnimationFrame(tick)
-          else setTimeout(hide, 200)
+          else if (document.readyState === 'complete') setTimeout(hide, 100)
+          else window.addEventListener('load', function () { setTimeout(hide, 100) })
         }
         requestAnimationFrame(tick)
         setTimeout(hide, 3000)
